@@ -14,6 +14,11 @@ fn main() -> ExitCode {
         }
     };
 
+    if matches!(path.to_str(), Some("--version" | "-V")) {
+        println!("machcompat {}", env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
+
     let bytes = match fs::read(&path) {
         Ok(bytes) => bytes,
         Err(error) => {

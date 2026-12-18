@@ -20,9 +20,10 @@ Build and test. Cargo calls `make` inside the submodule to build `libfrostjit.a`
 
 ```sh
 cargo test
+cargo run -- --version
 cargo run -- path/to/program
 ```
 
-The command returns the guest program's exit code.
+`--version` prints the Machcompat version. The command returns the guest program's exit code.
 
 See [Docs/Architecture.md](Docs/Architecture.md) for the current layout and limits.

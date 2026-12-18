@@ -21,3 +21,7 @@ path = "Tests/MachO.rs"
 [[test]]
 name = "runner"
 path = "Tests/Runner.rs"
+
+[[test]]
+name = "cli"
+path = "Tests/Cli.rs"
