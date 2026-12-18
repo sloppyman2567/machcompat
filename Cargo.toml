@@ -1,0 +1,23 @@
+[package]
+name = "machcompat"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Experimental Mach-O compatibility layer using FrostJIT as the ARM64 backend."
+build = "Tools/Build.rs"
+
+[lib]
+name = "machcompat"
+path = "Source/Lib.rs"
+
+[[bin]]
+name = "machcompat"
+path = "Source/Main.rs"
+
+[[test]]
+name = "macho"
+path = "Tests/MachO.rs"
+
+[[test]]
+name = "runner"
+path = "Tests/Runner.rs"
