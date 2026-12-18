@@ -28,4 +28,7 @@ cargo run -- path/to/program
 
 `--version` prints the Machcompat version. The command returns the guest program's exit code.
 
+The tests include a real ARM64 Mach-O program built with `clang` and `ld64.lld`.
+That test is skipped if either tool is not installed.
+
 See [Docs/Architecture.md](Docs/Architecture.md) for the current layout and limits.

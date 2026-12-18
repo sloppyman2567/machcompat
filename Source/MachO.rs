@@ -10,6 +10,8 @@ const LC_MAIN: u32 = 0x8000_0028;
 const SEGMENT_64_SIZE: usize = 72;
 const SECTION_64_SIZE: usize = 80;
 const ENTRY_POINT_SIZE: usize = 24;
+const DYLINKER_SIZE: usize = 12;
+const DYLD_INFO_SIZE: usize = 48;
 
 const LC_LOAD_DYLIB: u32 = 0x0c;
 const LC_LOAD_DYLINKER: u32 = 0x0e;
@@ -302,13 +304,43 @@ pub fn parse(bytes: &[u8]) -> Result<MachO, MachOError> {
                 }
                 entry_point = Some((read_u64(bytes, cursor + 8)?, read_u64(bytes, cursor + 16)?));
             }
+            LC_LOAD_DYLINKER => {
+                // ld64.lld emits this command for executables with no imports.
+                // It is harmless when there are no dylibs or fixups, and those
+                // are rejected below.
+                if command_size < DYLINKER_SIZE as u32 {
+                    return Err(MachOError::TruncatedLoadCommand {
+                        offset: cursor,
+                        file_len: bytes.len(),
+                    });
+                }
+            }
+            LC_DYLD_INFO | LC_DYLD_INFO_ONLY => {
+                if command_size < DYLD_INFO_SIZE as u32 {
+                    return Err(MachOError::TruncatedLoadCommand {
+                        offset: cursor,
+                        file_len: bytes.len(),
+                    });
+                }
+                let rebase_size = read_u32(bytes, cursor + 12)?;
+                let bind_size = read_u32(bytes, cursor + 20)?;
+                let weak_bind_size = read_u32(bytes, cursor + 28)?;
+                let lazy_bind_size = read_u32(bytes, cursor + 36)?;
+                if rebase_size != 0
+                    || bind_size != 0
+                    || weak_bind_size != 0
+                    || lazy_bind_size != 0
+                {
+                    return Err(MachOError::UnsupportedLoadCommand {
+                        offset: cursor,
+                        command,
+                    });
+                }
+            }
             LC_LOAD_DYLIB
-            | LC_LOAD_DYLINKER
             | LC_LAZY_LOAD_DYLIB
-            | LC_DYLD_INFO
             | LC_LOAD_WEAK_DYLIB
             | LC_REEXPORT_DYLIB
-            | LC_DYLD_INFO_ONLY
             | LC_LOAD_UPWARD_DYLIB
             | LC_DYLD_EXPORTS_TRIE
             | LC_DYLD_CHAINED_FIXUPS

@@ -55,10 +55,28 @@ fn rejects_truncated_load_commands() {
 fn rejects_dynamic_binary_commands() {
     let code = [support::movz_x(0, 42), support::svc(0x80)];
     let mut bytes = support::minimal_macho(&code);
-    support::write_u32(&mut bytes, 104, 0x0e);
+    support::write_u32(&mut bytes, 104, 0x0c);
     assert!(matches!(
         macho::parse(&bytes),
-        Err(MachOError::UnsupportedLoadCommand { command: 0x0e, .. })
+        Err(MachOError::UnsupportedLoadCommand { command: 0x0c, .. })
+    ));
+}
+
+#[test]
+fn rejects_dyld_info_with_fixups() {
+    let code = [support::movz_x(0, 42), support::svc(0x80)];
+    let mut bytes = support::minimal_macho(&code);
+    support::write_u32(&mut bytes, 16, 3);
+    support::write_u32(&mut bytes, 20, 72 + 24 + 48);
+    support::write_u32(&mut bytes, 128, 0x8000_0022);
+    support::write_u32(&mut bytes, 132, 48);
+    support::write_u32(&mut bytes, 148, 1);
+    assert!(matches!(
+        macho::parse(&bytes),
+        Err(MachOError::UnsupportedLoadCommand {
+            command: 0x8000_0022,
+            ..
+        })
     ));
 }
 
