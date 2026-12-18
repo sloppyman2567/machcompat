@@ -1,5 +1,7 @@
 # Machcompat
 
+[![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsloppyman2567%2Fmachcompat%2Fmain%2FCargo.toml&query=%24.package.version&label=version&color=blue)](https://github.com/sloppyman2567/machcompat/blob/main/Cargo.toml)
+
 Experimental Rust-based Mach-O compatibility layer using FrostJIT as the ARM64 backend.
 
 Run macOS ARM64 binaries on Linux.
