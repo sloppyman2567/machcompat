@@ -14,7 +14,7 @@ called with `svc #0x80`.
 - `Fixtures/` holds source for real Mach-O test programs built with
   `clang` and `ld64.lld`.
 - `Tools/Build.rs` builds `libfrostjit.a` from the submodule and links it.
-- `External/bifrost-emu/` is the FrostJIT submodule. The build uses its
+- `External/frostjit/` is the FrostJIT submodule. The build uses its
   standalone CPU library and the C API in `Include/FrostJIT/frost_cpu.h`.
 - `Docs/` holds design notes.
 

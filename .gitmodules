@@ -1,4 +1,4 @@
-[submodule "External/bifrost-emu"]
-	path = External/bifrost-emu
-	url = https://github.com/sloppyman2567/bifrost-emu.git
+[submodule "External/frostjit"]
+	path = External/frostjit
+	url = https://github.com/sloppyman2567/FrostJIT.git
 	branch = main

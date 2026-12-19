@@ -4,15 +4,16 @@ use std::process::Command;
 
 fn main() {
     let manifest = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
-    let submodule = manifest.join("External").join("bifrost-emu");
+    let submodule = manifest.join("External").join("frostjit");
     let makefile = submodule.join("Makefile");
 
     println!("cargo:rerun-if-changed=Tools/Build.rs");
-    println!("cargo:rerun-if-changed=External/bifrost-emu/Makefile");
+    println!("cargo:rerun-if-changed=External/frostjit/Makefile");
+    println!("cargo:rerun-if-changed=External/frostjit/frostjit.mk");
 
     if !makefile.is_file() {
         panic!(
-            "missing bifrost-emu submodule at {}; run `git submodule update --init --recursive`",
+            "missing FrostJIT submodule at {}; run `git submodule update --init --recursive`",
             submodule.display()
         );
     }
@@ -24,13 +25,9 @@ fn main() {
         .arg("-j")
         .arg(&jobs)
         .arg("frostlib")
-        .arg("USE_SDL2=0")
-        .arg("USE_SDL3=0")
-        .arg("USE_THUNK_GL=0")
-        .arg("USE_MEDIA=0")
         .arg("BUILD_DIR=build/machcompat")
         .status()
-        .unwrap_or_else(|error| panic!("could not run make for bifrost-emu: {error}"));
+        .unwrap_or_else(|error| panic!("could not run make for FrostJIT: {error}"));
 
     if !status.success() {
         panic!("building libfrostjit.a failed: {status}");

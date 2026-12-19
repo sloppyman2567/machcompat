@@ -11,7 +11,7 @@ that use `LC_MAIN` and the Darwin `exit` system call.
 
 ## Build and test
 
-Clone with the FrostJIT submodule:
+Clone with the FrostJIT submodule (`External/frostjit/`):
 
 ```sh
 git clone --recurse-submodules https://github.com/sloppyman2567/machcompat.git
